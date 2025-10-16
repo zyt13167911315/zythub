@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/order",
+    "pages/user/user",
+    "pages/selectCity/selectCity",
+    "pages/searchlist/searchlist",
+    "pages/ItemDetail/ItemDetail",
+    "pages/orderDetail/orderDetail",
+    "pages/addPassenger/addPassenger",
+    "pages/success/success",
+    "pages/deposit/deposit",
+    "pages/changeDetail/changeDetail"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "华师大校车通",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#000",
+    "selectedColor": "#39b54a",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icon/index.png",
+        "selectedIconPath": "static/icon/index-action.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "static/icon/order.png",
+        "selectedIconPath": "static/icon/order-action.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "static/icon/user.png",
+        "selectedIconPath": "static/icon/user-action.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "cu-custom": "/components/cu-custom"
+  }
+}

@@ -1,0 +1,36 @@
+
+.yellow-white.data-v-c547daf4 {
+	background: linear-gradient(#ffdf40, #f4f4f4);
+	/* 标准的语法（必须放在最后） */
+}
+.yellow-white2.data-v-c547daf4 {
+	/*color: linear-gradient(#ffdf40, orange); !* 标准的语法（必须放在最后） *!*/
+}
+.half-width.data-v-c547daf4 {
+	width: 50%;
+}
+.rotate2.data-v-c547daf4 {
+	transform: rotate(180deg);
+	-moz-transform: rotate(180deg);
+	/* Firefox 4 */
+	-webkit-transform: rotate(180deg);
+	/* Safari and Chrome */
+	-o-transform: rotate(180deg);
+	/* Opera */
+}
+.rotate.data-v-c547daf4 {
+	transition: width 0.2s, height 0.2s;
+	-moz-transition: width 0.2s, height 0.2s, -moz-transform 0.2s;
+	/* Firefox 4 */
+	-webkit-transition: width 0.2s, height 0.2s, -webkit-transform 0.2s;
+	/* Safari and Chrome */
+	-o-transition: width 0.2s, height 0.2s, -o-transform 0.2s;
+	/* Opera */
+}
+.z-index1100.data-v-c547daf4 {
+	z-index: 1100;
+}
+.z-index1101.data-v-c547daf4 {
+	z-index: 1101;
+}
+

@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "seat-charts": "/components/SeatCharts"
+  }
+}

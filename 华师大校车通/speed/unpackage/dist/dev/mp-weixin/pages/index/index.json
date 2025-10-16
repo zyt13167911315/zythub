@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "img-slide": "/components/imgSlide",
+    "nav-title": "/components/nav-title",
+    "start-end-point": "/components/StartEndPoint"
+  }
+}

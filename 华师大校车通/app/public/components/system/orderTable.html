@@ -1,0 +1,166 @@
+<body>
+    <!-- 列表头高级查询 -->
+    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 20px;">
+        <legend>订单查询</legend>
+    </fieldset>
+    <form class="layui-form" action="">
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">订单编号:</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="orderId" id="orderId" autocomplete="off" class="layui-input"
+                        placeholder="请输入">
+                </div>
+            </div>
+        </div>
+        <div class="layui-form-item" style="text-align: center">
+            <div class="layui-input-block">
+                <button type="button" class="layui-btn" id="doSearchorder">查询</button>
+                <button type="reset" class="layui-btn layui-btn-primary" id="doResetorder">重置</button>
+            </div>
+        </div>
+    </form>
+
+
+    <div class="layui-btn-group demoTable">
+        <button class="layui-btn" data-type="getCheckData" id="orderTableCheckData">获取选中行数据</button>
+        <button class="layui-btn" data-type="getCheckLength" id="orderTableCheckLength">获取选中数目</button>
+        <button class="layui-btn" data-type="refresh" id="refreshorderBtn">刷新</button>
+    </div>
+
+
+
+    <table class="layui-hide" id="orderTableId" lay-filter="orderTable"></table>
+    <!-- 按钮 -->
+    <div style="display: none" id="orderbarDemo" type="text/html">
+        <a class="layui-btn layui-btn-primary layui-btn-sm" lay-event="detail">查看</a>
+        <!-- <a class="layui-btn layui-btn-danger layui-btn-sm" lay-event="del">删除</a> -->
+    </div>
+
+
+
+    <script>
+        layui.use(['jquery', 'layer', 'table', 'form', 'config', 'element'], function () {
+            var $ = layui.jquery;
+            var layer = layui.layer;
+            var table = layui.table;
+            var form = layui.form;
+            var config = layui.config;
+            layui.element.init();
+            form.render();
+            // 表格渲染
+            table.render({
+                elem: '#orderTableId',
+                id: 'order'
+                , url: config.base_server + 'getOrderList'
+                , cellMinWidth: 80
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'orderId', title: '订单编号', sort: true, minWidth: 100 }
+                    , { field: 'startRegion', title: '订单名称', minWidth: 100 }
+                    , { field: 'userName', width: 80, title: '用户名称', width: '8%', minWidth: 100 }
+                    , { field: 'startRegion', width: 80, title: '起始地', width: '10%', minWidth: 100 }
+                    , { field: 'endRegion', width: 80, title: '终点站', width: '8%', minWidth: 100 }
+                    , { field: 'speedDate', width: 80, title: '校车日期', width: '8%', minWidth: 100 }
+                    , { field: 'speedTime', width: 80, title: '校车时间', width: '8%', minWidth: 100 }
+                    , { field: 'pollNum', width: 80, title: '购票数', width: '8%', minWidth: 100 }
+                    , { field: 'allPrice', width: 80, title: '总金额', width: '8%', minWidth: 100 }
+                    , { field: 'phone', width: 80, title: '联系电话', width: '8%', minWidth: 100 }
+                    , { field: 'pollNum', width: 80, title: '购票数', width: '8%', minWidth: 100 }
+                    , { title: '操作', toolbar: '#orderbarDemo', }
+                ]]
+                , page: true //开启分页
+                , skin: 'row' //行边框风格
+                , even: true //开启隔行背景
+                , size: 'lg' //小尺寸的表格
+            });
+
+            //行内按钮事件的监听
+            table.on('tool(orderTable)', function (obj) {
+                var data = obj.data;
+                if (obj.event === 'detail') {
+                    var editId = data.orderId
+                    var fu = layer.open({
+                        type: 2,
+                        title: "查看" + editId + "号订单",
+                        area: ['800px', '800px'],
+                        fix: false,
+                        content: 'components/system/orderDetailTable.html?editNo=' + editId,
+
+                        maxmin: true,
+                        end: function () {
+                            table.reload('order', {
+                                url: config.base_server + 'getOrderList' //数据接口
+                                , where: {} //设定异步数据接口的额外参数
+                            });
+                        }
+                    });
+
+                } else if (obj.event === 'del') {
+                    var editId = data.orderId;
+                    layer.confirm('真的删除该订单吗?', function (index) {
+                        $.ajax({
+                            type: "GET",
+                            url: config.base_server + "DeleteorderById",
+                            data: { orderId: editId },
+                            dataType: "json",
+                            success: (data) => {
+                                if (data.code) {
+                                    obj.del();
+                                    // table.reload('order');
+                                    layer.msg('删除成功', {
+                                        icon: 1
+                                    });
+                                    layer.close(index);
+                                } else {
+                                    alert(data.info);
+                                }
+                            }
+                        });
+                    });
+                }
+            });
+
+            $('#orderTableCheckData').on('click', function () {
+                var checkStatus = table.checkStatus('order')
+                    , data = checkStatus.data;
+                layer.alert(data.map(item => {
+                    return item.orderId;
+                }).join(","));
+
+            });
+            $('#orderTableCheckLength').on('click', function () {
+
+                var checkStatus = table.checkStatus('order')
+                    , data = checkStatus.data;
+                var datas = JSON.stringify(data)
+                var ids = ''
+                for (var i = 0; i < datas.length; i++) {
+                    ids = ids + datas[i].orderNo
+                }
+                layer.msg('选中了：' + data.length + ' 个');
+
+            });
+            $('#refreshorderBtn').on('click', function () {
+                location.reload();
+            });
+            //  查询按钮
+            $('#doSearchorder').on('click', function () {
+                var orderId = $("input[name='orderId']").val();
+                table.reload('order', {
+                    url: config.base_server + 'getOrderList' //数据接口
+                    , where: { orderId: orderId }
+                });
+
+            });
+
+            //重置：待解决刷新问题 
+            $('#doResetorder').on('click', function () {
+                location.reload();
+            });
+
+        });
+
+    </script>
+
+</body>

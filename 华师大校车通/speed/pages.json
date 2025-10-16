@@ -1,0 +1,78 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {}
+		}, {
+			"path": "pages/order/order",
+			"style": {}
+		},
+		{
+			"path": "pages/user/user",
+			"style": {}
+		},
+		{
+			"path": "pages/selectCity/selectCity",
+			"style": {}
+		}, {
+			"path": "pages/searchlist/searchlist",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		}
+	    ,{
+            "path" : "pages/ItemDetail/ItemDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/orderDetail/orderDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/addPassenger/addPassenger",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/success/success",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/deposit/deposit",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/changeDetail/changeDetail",
+            "style" : {}
+        }
+    ],
+	"tabBar": {
+		"color": "#000",
+		"selectedColor": "#39b54a",
+		"backgroundColor": "#fff",
+		"list": [{
+				"pagePath": "pages/index/index",
+				"text": "首页",
+				"iconPath": "static/icon/index.png",
+				"selectedIconPath": "static/icon/index-action.png"
+			},
+			{
+				"pagePath": "pages/order/order",
+				"text": "订单",
+				"iconPath": "static/icon/order.png",
+				"selectedIconPath": "static/icon/order-action.png"
+			},
+			{
+				"pagePath": "pages/user/user",
+				"text": "我的",
+				"iconPath": "static/icon/user.png",
+				"selectedIconPath": "static/icon/user-action.png"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "华师大校车通",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	}
+}

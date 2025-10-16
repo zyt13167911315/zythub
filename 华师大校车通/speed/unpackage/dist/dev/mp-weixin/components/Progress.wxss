@@ -1,0 +1,39 @@
+
+.udCenter.data-v-56bba7f0 {
+	margin-left: 5px;
+	display: flex;
+	align-items: center;
+}
+.upVerticalLine.data-v-56bba7f0 {
+	margin-bottom: 3px;
+	height: 5px;
+	width: 2px;
+	background-color: #eee;
+	margin-left: 3px;
+}
+.upVerticalLineNone.data-v-56bba7f0 {
+	margin-bottom: 3px;
+	height: 5px;
+	width: 2px;
+	margin-left: 3px;
+}
+.downVerticalLine.data-v-56bba7f0 {
+	margin-top: 3px;
+	height: 10px;
+	width: 2px;
+	background-color: #eee;
+	margin-left: 3px;
+}
+.downVerticalLineNone.data-v-56bba7f0 {
+	margin-top: 3px;
+	height: 5px;
+	width: 2px;
+	margin-left: 3px;
+}
+.hollowCircle.data-v-56bba7f0 {
+	height: 8px;
+	width: 8px;
+	background-color: #ccc;
+	border-radius: 100%
+}
+

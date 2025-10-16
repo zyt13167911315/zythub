@@ -1,0 +1,188 @@
+<body>
+    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 20px;">
+        <legend>校车查询</legend>
+    </fieldset>
+    <form class="layui-form" action="">
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">校车编号:</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="speedId" autocomplete="off" class="layui-input" placeholder="请输入">
+                </div>
+            </div>
+        </div>
+
+        <div class="layui-form-item" style="text-align: center">
+            <div class="layui-input-block">
+                <button type="button" class="layui-btn" id="speedDoSearch">查询</button>
+                <button type="reset" class="layui-btn layui-btn-primary" id="doReset">重置</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="layui-btn-group demoTable">
+        <button class="layui-btn" data-type="getCheckData" id="speedAlldata">获取选中行数据</button>
+        <button class="layui-btn" data-type="getCheckLength" id="speedAllNum">获取选中数目</button>
+        <button class="layui-btn" data-type="refresh" id="speedAllRefresh">刷新</button>
+        <button class="layui-btn" data-type="addUser" id="speedAllAdd">添加</button>
+    </div>
+
+    <table class="layui-hide" id="speedTables" lay-filter="speedTables"></table>
+
+    <!-- 按钮 -->
+    <div style="display: none" id="speedbarDemo" type="text/html">
+        <a class="layui-btn layui-btn-primary layui-btn-sm" lay-event="detail">查看</a>
+        <a class="layui-btn layui-btn-sm" lay-event="edit">编辑</a>
+        <a class="layui-btn layui-btn-danger layui-btn-sm" lay-event="del">删除</a>
+    </div>
+
+
+    <script>
+
+        layui.use(['jquery', 'layer', 'table', 'form', 'config'], function () {
+            var $ = layui.jquery;
+            var layer = layui.layer;
+            var table = layui.table;
+            var form = layui.form;
+            var config = layui.config;
+            // 表格渲染
+            table.render({
+                elem: '#speedTables'
+                , url: config.base_server + 'getSpeedList'
+                , id: "speeddemo"
+                , cellMinWidth: 80 //全局定义常规单元格的最小宽度，layui 2.2.1 新增
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'speedId', width: 80, title: '校车编号', sort: true, width: '8%', minWidth: 100 }
+                    , { field: 'startRegion', width: 80, title: '起点', width: '10%', minWidth: 100 }
+                    , { field: 'endRegion', width: 80, title: '终点', width: '8%', minWidth: 100 }
+                    , { field: 'speedDate', width: 80, title: '校车日期', width: '8%', minWidth: 100 }
+                    , { field: 'speedTime', width: 80, title: '校车时间', width: '8%', minWidth: 100 }
+                    , { field: 'speedMon', width: 80, title: '座位票价', width: '8%', minWidth: 100 }
+                    , { field: 'speedPollall', width: 80, title: '总座位', width: '10%', minWidth: 100 }
+                    , { field: 'speedPolleave', width: 80, title: '剩余座位', width: '10%', minWidth: 100 }
+                    , { title: '操作', toolbar: '#speedbarDemo' }
+
+
+                ]]
+                , page: true //开启分页
+                , skin: 'row' //行边框风格
+                , even: true //开启隔行背景
+                , size: 'lg' //小尺寸的表格
+            });
+            //行内按钮事件的监听
+            table.on('tool(speedTables)', function (obj) {
+                var data = obj.data;
+                if (obj.event === 'detail') {
+                    var editId = data.speedId;
+                    var fu = layer.open({
+                        type: 2,
+                        title: "查看" + editId + "号校车",
+                        area: ['600px', '700px'],
+                        fix: false,
+                        content: 'components/system/speedDetailTable.html?editNo=' + editId,
+                        maxmin: true,
+                        end: function () {
+                            table.reload('speeddemo');
+                        }
+                    });
+
+                } else if (obj.event === 'del') {
+                    var editId = data.speedId;
+                    layer.confirm('真的删除该校车吗?', function (index) {
+                        $.ajax({
+                            type: "POST",
+                            url: config.base_server + "deleteSpeedById",
+                            data: { speedId: editId },
+                            dataType: "json",
+                            success: (data) => {
+                                if (data.code) {
+                                    obj.del();
+                                    layer.msg('删除成功', {
+                                        icon: 1
+                                    });
+                                    layer.close(index);
+                                } else {
+                                    alert(data.info);
+                                }
+                            }
+                        });
+                    });
+                } else if (obj.event === 'edit') {
+                    var editId = data.speedId;
+                    var fu = layer.open({
+                        type: 2,
+                        title: "编辑" + editId + "号校车",
+                        fix: false,
+                        area: ['600px', '600px'],
+                        content: 'components/system/speedEditTable.html?editNo=' + editId,
+                        maxmin: true,
+                        end: function () {
+                            table.reload('speeddemo');
+                        }
+                    });
+
+                }
+            });
+
+            $('#speedAlldata').on('click', function () {
+                var checkStatus = table.checkStatus('speeddemo')
+                    , data = checkStatus.data;
+                layer.alert(data.map(item => {
+                    return item.speedId;
+                }).join(","));
+
+            });
+            $('#speedAllNum').on('click', function () {
+
+                var checkStatus = table.checkStatus('speeddemo')
+                    , data = checkStatus.data;
+                var datas = JSON.stringify(data)
+                var ids = ''
+                for (var i = 0; i < datas.length; i++) {
+                    ids = ids + datas[i].UserNo
+                }
+                layer.msg('选中了：' + data.length + ' 个');
+
+            });
+
+            $('#speedAllRefresh').on('click', function () {
+                location.reload();
+            });
+
+
+            $('#speedAllAdd').on('click', function () {
+                var fu = layer.open({
+                    type: 2,
+                    title: '添加',
+                    area: ['600px', '600px'],
+                    content: 'components/system/speedAddTable.html',
+                    end: function () {
+                        table.reload('speeddemo');
+                    }
+                });
+            });
+
+            $('#btn5').on('click', function () {
+                location.reload();
+            });
+
+            //  查询按钮
+            $('#speedDoSearch').on('click', function () {
+                var speedId = $("input[name='speedId']").val();
+                table.reload('speeddemo', {
+                    url: config.base_server + 'getSpeedList' //数据接口
+                    , where: { speedId: speedId }
+                });
+
+
+            });
+
+            //重置：待解决刷新问题 
+            $('#doReset').on('click', function () {
+                location.reload();
+            });
+        });
+    </script>
+
+</body>
